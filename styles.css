@@ -216,9 +216,10 @@ button {
   text-decoration: none;
 }
 
-/* Home hero: greeting plus the photo hanging over the field's edge */
+/* Home hero: greeting plus a small photo hanging over the field's edge */
 .hero--home {
-  margin-bottom: calc(clamp(2.5rem, 6vw, 4rem) + 2.25rem);
+  --photo-overhang: 2.5rem;
+  margin-bottom: calc(var(--photo-overhang) + 2.25rem);
 }
 
 .hero__body {
@@ -281,9 +282,9 @@ button {
 }
 
 .hero__photo {
-  width: min(100%, 26rem);
-  margin-bottom: calc(-1 * clamp(2.5rem, 6vw, 4rem));
-  border: 6px solid var(--paper);
+  width: min(100%, 13rem);
+  margin-bottom: calc(-1 * var(--photo-overhang));
+  border: 5px solid var(--paper);
   background: var(--paper);
 }
 
@@ -293,12 +294,16 @@ button {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 50%;
 }
 
 @media (min-width: 56rem) {
+  .hero--home {
+    --photo-overhang: 4rem;
+  }
+
   .hero__body {
-    grid-template-columns: minmax(0, 1fr) 26rem;
+    grid-template-columns: minmax(0, 1fr) 17rem;
     align-items: start;
     gap: 3rem;
     padding-top: 3.5rem;
@@ -309,11 +314,9 @@ button {
   }
 
   .hero__photo {
-    margin-bottom: -6rem;
-  }
-
-  .hero--home {
-    margin-bottom: 7rem;
+    align-self: end;
+    width: 100%;
+    border-width: 6px;
   }
 }
 
