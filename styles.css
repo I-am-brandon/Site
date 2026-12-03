@@ -23,6 +23,7 @@
   --navy: #15213f;
   --slate: #404b66;
   --muted: #646d88;
+  --muted-on-sky: #5a6380; /* --muted is 4.4:1 on --sky; this keeps 5:1 */
   --sky: #eaeef7;
   --line: #d4dbea;
   --link: #2452c7;
@@ -45,6 +46,7 @@
     --navy: #f1f4fb;
     --slate: #cbd3e6;
     --muted: #97a1bb;
+    --muted-on-sky: #97a1bb;
     --sky: #111a33;
     --line: #243157;
     --link: #a9bfff;
@@ -80,12 +82,21 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--paper);
   color: var(--slate);
   font-family: var(--sans);
   font-size: 1.125rem;
   line-height: 1.6;
+}
+
+/* Short pages (like the 404) still end with the footer at the bottom of the screen. */
+main {
+  flex: 1 0 auto;
 }
 
 h1,
@@ -404,8 +415,7 @@ button {
   padding-block: clamp(2rem, 5vw, 3.25rem);
 }
 
-.section h2,
-.site-footer h2 {
+.section h2 {
   font-weight: 600;
   font-size: clamp(1.625rem, 3vw, 2.125rem);
   letter-spacing: -0.01em;
@@ -954,36 +964,120 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Footer — contact on every page
+   Footer — identical on every page, so contact details are always in the
+   same place. The nav only links to pages; contact lives here.
    -------------------------------------------------------------------------- */
 
 .site-footer {
   margin-top: clamp(2.5rem, 6vw, 4rem);
-  padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+  padding-block: clamp(2rem, 5vw, 2.75rem) 1.5rem;
   background: var(--sky);
 }
 
-.site-footer p {
-  color: var(--navy);
+.footer {
+  display: grid;
+  gap: 1.5rem;
 }
 
-.contact__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
-  margin-top: 1rem;
+.footer__title {
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
-.contact__links a {
+.footer__note {
+  margin-top: 0.25rem;
+  color: var(--muted-on-sky);
+  font-size: 1rem;
+}
+
+.footer__email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.625rem;
+  margin-top: 0.75rem;
+}
+
+.footer__email a {
+  font-family: var(--serif);
+  font-size: clamp(1.0625rem, 0.6rem + 1.6vw, 1.375rem);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  min-width: 4.25rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+
+.copy:hover {
+  border-color: var(--link);
+}
+
+.copy:active {
+  transform: scale(0.97);
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-weight: 600;
+}
+
+.footer__links a {
   display: inline-block;
   padding-block: 0.25rem;
 }
 
-.site-footer .copyright {
-  margin-top: 2.5rem;
-  color: var(--muted);
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted-on-sky);
   font-size: 0.9375rem;
+}
+
+@media (min-width: 46rem) {
+  .footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 3rem;
+  }
+
+  .footer__meta {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Home: under construction. Dashed edges mark work that isn't finished. */
@@ -1016,16 +1110,6 @@ button {
   font-size: 1rem;
 }
 
-.site-footer .updated {
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.site-footer .copyright + .updated {
-  margin-top: 0.25rem;
-}
-
 /* Print: plain black on white, no backgrounds or navigation. */
 @media print {
   :root {
@@ -1035,8 +1119,14 @@ button {
     --navy: #000000;
     --slate: #222222;
     --muted: #444444;
+    --muted-on-sky: #444444;
     --sky: #ffffff;
     --link: #000000;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
   }
 
   .nav,
@@ -1044,6 +1134,7 @@ button {
   .filters,
   .list-bar,
   .hero__photo,
+  .copy,
   .building-section,
   .project__icon {
     display: none !important;

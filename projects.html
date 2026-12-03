@@ -35,7 +35,6 @@
         <ul class="nav__links">
           <li><a href="work.html">Work</a></li>
           <li><a href="projects.html" aria-current="page">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
       <div class="page-head">
@@ -446,17 +445,25 @@
   </main>
 
   <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <h2>Say hi</h2>
-      <p>Email is the best way to reach me.</p>
-      <ul class="contact__links">
-        <li><a href="mailto:brandonpenilla26@gmail.com">brandonpenilla26@gmail.com</a></li>
+    <div class="wrap footer">
+      <div class="footer__contact">
+        <h2 class="footer__title">Say hi</h2>
+        <p class="footer__note">Email is the best way to reach me.</p>
+        <p class="footer__email">
+          <a href="mailto:brandonpenilla26@gmail.com">brandonpenilla26@gmail.com</a>
+          <button class="copy" type="button" data-copy="brandonpenilla26@gmail.com" hidden><span data-copy-label>Copy</span><span class="visually-hidden"> email address</span></button>
+          <span class="visually-hidden" role="status" data-copy-status></span>
+        </p>
+      </div>
+      <ul class="footer__links">
         <li><a href="https://www.linkedin.com/in/brandonpenilla/">LinkedIn</a></li>
         <li><a href="https://github.com/I-am-brandon">GitHub</a></li>
         <li><a href="https://www.instagram.com/brandon.penilla/">Instagram</a></li>
       </ul>
-      <p class="copyright">&copy; 2026 Brandon Penilla</p>
-      <p class="updated">Last updated <time datetime="2026-12">December 2026</time></p>
+      <div class="footer__meta">
+        <p>&copy; 2026 Brandon Penilla</p>
+        <p>Last updated <time datetime="2026-12">December 2026</time></p>
+      </div>
     </div>
   </footer>
   <script src="script.js"></script>

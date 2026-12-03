@@ -1,5 +1,44 @@
+// Site scripts. Every page works without them; they only add conveniences.
+
+// Footer, every page: a Copy button beside the email address, for people
+// whose computer doesn't open mailto: links in the email app they use.
+(function () {
+  "use strict";
+
+  var buttons = document.querySelectorAll("[data-copy]");
+  if (!buttons.length || !navigator.clipboard || !window.isSecureContext) return;
+
+  Array.prototype.forEach.call(buttons, function (button) {
+    var label = button.querySelector("[data-copy-label]");
+    var status = button.parentNode.querySelector("[data-copy-status]");
+    var original = label.textContent;
+    var timer;
+
+    function show(text, message) {
+      label.textContent = text;
+      if (status) status.textContent = message;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        label.textContent = original;
+        if (status) status.textContent = "";
+      }, 2500);
+    }
+
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      navigator.clipboard.writeText(button.getAttribute("data-copy")).then(function () {
+        show("Copied", "Email address copied");
+      }, function () {
+        // Copying was blocked: select the address so it can be copied by hand.
+        var link = button.parentNode.querySelector("a");
+        if (link) window.getSelection().selectAllChildren(link);
+        show(original, "Couldn't copy automatically. The address is selected.");
+      });
+    });
+  });
+})();
+
 // Projects page: expanding cards, filters, "open all" and deep links.
-// Everything is readable without this script; it only adds the interactions.
 (function () {
   "use strict";
 
