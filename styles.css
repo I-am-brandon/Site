@@ -1,0 +1,410 @@
+/* Self-hosted variable fonts: Bitter for headings, Source Sans 3 for reading. */
+@font-face {
+  font-family: "Bitter";
+  src: url("fonts/bitter.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3.woff") format("woff");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --chambray: #2d5bd2;
+  --on-chambray: #ffffff;
+  --paper: #ffffff;
+  --navy: #15213f;
+  --slate: #404b66;
+  --muted: #646d88;
+  --sky: #e9effc;
+  --link: #2449b8;
+
+  --serif: "Bitter", Georgia, serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --measure: 40rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chambray: #2049b5;
+    --paper: #0f1830;
+    --navy: #f1f4fb;
+    --slate: #cbd3e6;
+    --muted: #97a1bb;
+    --sky: #17234a;
+    --link: #a3baff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--slate);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  font-family: var(--serif);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 66rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+  color: var(--navy);
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* Hero: a chambray field, with the photo hanging over its bottom edge. */
+.hero {
+  background: var(--chambray);
+  color: var(--on-chambray);
+  /* Room for the overhanging photo, plus breathing space below it. */
+  margin-bottom: calc(clamp(2.5rem, 6vw, 4rem) + 2.25rem);
+}
+
+.hero a {
+  color: inherit;
+}
+
+.hero :focus-visible {
+  outline-color: var(--on-chambray);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.nav__home {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  gap: 1.25rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.nav__links a {
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.hero__body {
+  display: grid;
+  gap: 2rem;
+  padding-top: clamp(1.5rem, 5vw, 3rem);
+}
+
+.hero__text {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.hero__hello {
+  color: inherit;
+  font-weight: 700;
+  font-size: clamp(2.75rem, 9vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero__lede {
+  max-width: 26ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.375rem, 3.2vw, 2rem);
+  line-height: 1.3;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.hero__links a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.hero__photo {
+  width: min(100%, 26rem);
+  /* Pull the photo down so it overlaps into the page below. */
+  margin-bottom: calc(-1 * clamp(2.5rem, 6vw, 4rem));
+  border: 6px solid var(--paper);
+  background: var(--paper);
+}
+
+.hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+@media (min-width: 56rem) {
+  .hero__body {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    align-items: start;
+    gap: 3rem;
+    padding-top: 3.5rem;
+  }
+
+  .hero__text {
+    padding-top: 2rem;
+  }
+
+  .hero__photo {
+    margin-bottom: -6rem;
+  }
+
+  .hero {
+    margin-bottom: 7rem;
+  }
+}
+
+/* Body sections */
+.about {
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.about p {
+  max-width: var(--measure);
+  color: var(--navy);
+  font-size: clamp(1.1875rem, 2vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+@media (min-width: 56rem) {
+  .about p {
+    max-width: calc(100% - 29rem);
+  }
+}
+
+.section {
+  padding-block: clamp(2rem, 5vw, 3.25rem);
+}
+
+.section h2,
+.contact h2 {
+  font-weight: 600;
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+
+.section__intro {
+  margin-top: -0.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.role {
+  display: grid;
+  gap: 0.25rem;
+  max-width: var(--measure);
+}
+
+.role h3,
+.projects h3 {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.role__meta,
+.projects__lang {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.role__title {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.role__meta {
+  margin-bottom: 0.5rem;
+}
+
+.roles {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.role__points {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.role__points li::marker {
+  color: var(--chambray);
+}
+
+.tools {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.tools div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+@media (min-width: 36rem) {
+  .tools div {
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem;
+  }
+}
+
+.tools dt {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.tools dd {
+  margin: 0;
+}
+
+.projects {
+  display: grid;
+  gap: 2rem 3rem;
+}
+
+@media (min-width: 46rem) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.projects li {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  max-width: 34rem;
+}
+
+.projects__lang {
+  margin-bottom: 0.25rem;
+}
+
+.contact {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  background: var(--sky);
+}
+
+.contact p {
+  color: var(--navy);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.contact__links a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.footer {
+  padding-block: 2rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}

@@ -1,1 +1,242 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/Site/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="apple-touch-icon" href="/Site/logo192.png"/><link rel="manifest" href="/Site/manifest.json"/><title>React App</title><script defer="defer" src="/Site/static/js/main.ab6f2396.js"></script><link href="/Site/static/css/main.1155dded.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brandon Penilla</title>
+  <meta name="description" content="Brandon Penilla is a software engineer in New York, working on API gateway infrastructure at Mastercard." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2d5bd2" />
+  <meta property="og:title" content="Brandon Penilla" />
+  <meta property="og:description" content="Software engineer in New York, working on API gateway infrastructure at Mastercard." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/brandon-1000.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/bitter.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="nav__home" href="./">Brandon Penilla</a>
+        <ul class="nav__links">
+          <li><a href="#now">Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero__body">
+        <div class="hero__text">
+          <h1 class="hero__hello">Hi, I'm Brandon.</h1>
+          <p class="hero__lede">
+            I'm a software engineer in New York, working on API gateway infrastructure at Mastercard.
+          </p>
+          <ul class="hero__links">
+            <li><a href="mailto:brandonpenilla26@gmail.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/brandonpenilla/">LinkedIn</a></li>
+            <li><a href="https://github.com/I-am-brandon">GitHub</a></li>
+            <li><a href="https://www.instagram.com/brandon.penilla/">Instagram</a></li>
+          </ul>
+        </div>
+        <figure class="hero__photo">
+          <img
+            src="images/brandon-1000.jpg"
+            srcset="images/brandon-600.jpg 600w, images/brandon-1000.jpg 1000w"
+            sizes="(min-width: 56rem) 26rem, 80vw"
+            width="1000" height="1402"
+            alt="Brandon smiling outdoors in a blue striped shirt" />
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap about" aria-label="About">
+      <p>
+        I studied electrical engineering and computer science at UC Berkeley.
+        Before Mastercard, I built search ranking for Sourcegraph's AI code
+        assistant and sentencing tools for Recidiviz. The work I like best mixes
+        software engineering, creativity and people, and I care about making
+        engineering a more equitable place to work.
+      </p>
+    </section>
+
+    <section class="wrap section" id="now" aria-labelledby="now-title">
+      <h2 id="now-title">Where I've worked</h2>
+      <div class="roles">
+        <article class="role">
+          <h3>Mastercard</h3>
+          <p class="role__title">Software Engineer, API Gateway Infrastructure</p>
+          <p class="role__meta"><time datetime="2024-08">Aug 2024</time> to now, New York</p>
+          <ul class="role__points">
+            <li>
+              Co-designed and ran the move of 51 NGINX gateway nodes across regions
+              from Chef Habitat to node-by-node Ansible deployments, with validation
+              playbooks that gate every rollout.
+            </li>
+            <li>
+              Built MCP tools that let tenants set up their own APIs and help support
+              diagnose failures, cutting tenant deployment issues by 60% and monthly
+              support questions by 45%.
+            </li>
+            <li>
+              Load-tested OAuth2 and FAPI2 authentication flows at up to 800 concurrent
+              users, and automated vulnerability fixes that open cleanup pull requests.
+            </li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <h3>Sourcegraph</h3>
+          <p class="role__title">Software Engineer (Contract)</p>
+          <p class="role__meta"><time datetime="2024-01">Jan</time> to <time datetime="2024-06">Jun 2024</time>, Berkeley</p>
+          <p>
+            Led a team of six building a RoBERTa-based model that ranks search results
+            for Cody, Sourcegraph's AI code assistant. It improved ranking quality
+            (NDCG@10) by 40% and shipped to search used by more than 800,000 developers.
+          </p>
+        </article>
+
+        <article class="role">
+          <h3>Mastercard</h3>
+          <p class="role__title">Software Engineering Intern, API Gateway Infrastructure</p>
+          <p class="role__meta">Summer 2023, New York</p>
+          <p>
+            Raised gateway throughput by 25% by switching local traffic from loopback
+            TCP to Unix domain sockets, and cut peak NGINX memory use by 25%.
+          </p>
+        </article>
+
+        <article class="role">
+          <h3>Recidiviz</h3>
+          <p class="role__title">Full Stack Engineer (Contract)</p>
+          <p class="role__meta"><time datetime="2023-01">Jan</time> to <time datetime="2023-05">May 2023</time>, San Francisco</p>
+          <p>
+            Built a TypeScript rules engine and interactive React timelines that show
+            Missouri prosecutors and judges sentencing ranges across 733 offense codes.
+          </p>
+        </article>
+
+        <article class="role">
+          <h3>San Francisco Conservatory of Music</h3>
+          <p class="role__title">Full Stack Engineer (Contract)</p>
+          <p class="role__meta"><time datetime="2022-08">Aug 2022</time> to <time datetime="2023-01">Jan 2023</time>, San Francisco</p>
+          <p>
+            Built a data pipeline for patron, donor and event records, and the
+            dashboards that 20+ analysts and staff use for reporting.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Things I've built</h2>
+      <p class="section__intro">Projects from my time at Berkeley.</p>
+      <ul class="projects">
+        <li>
+          <h3>Gitlet</h3>
+          <p class="projects__lang">Java</p>
+          <p>
+            A small version-control system modeled on Git. It commits file changes,
+            restores earlier versions and creates branches, using SHA-1 hashing and
+            serialization to keep state between runs.
+          </p>
+        </li>
+        <li>
+          <h3>MiniNumpy</h3>
+          <p class="projects__lang">C</p>
+          <p>
+            A C library for matrix and array math, tuned for speed with SIMD
+            instructions, OpenMP parallelism and careful memory allocation.
+          </p>
+        </li>
+        <li>
+          <h3>Jump game with an AI opponent</h3>
+          <p class="projects__lang">Java</p>
+          <p>
+            The classic jump game for human players or against the computer, which
+            picks its moves with minimax and alpha-beta pruning at an adjustable difficulty.
+          </p>
+        </li>
+        <li>
+          <h3>Enigma machine</h3>
+          <p class="projects__lang">Java</p>
+          <p>
+            A software version of the WWII Enigma cipher machine that encrypts
+            text the same way the original did.
+          </p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/I-am-brandon/PBLPollutantHeatMap">Pollutant heat map</a></h3>
+          <p class="projects__lang">Data analysis</p>
+          <p>
+            An analysis of how toxic particles are distributed along San Francisco's
+            Tenderloin and Market Street, in neighborhoods with large populations
+            of people of color.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap section" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Where I studied</h2>
+      <article class="role">
+        <h3>UC Berkeley</h3>
+        <p class="role__title">B.S. Electrical Engineering and Computer Science</p>
+        <p class="role__meta"><time datetime="2020-08">2020</time> to <time datetime="2024-05">2024</time></p>
+        <p>
+          QuestBridge Scholar, Hispanic Scholarship Fund scholar, Regents' and
+          Chancellor's Scholarship finalist, and a member of Codebase.
+        </p>
+      </article>
+    </section>
+
+    <section class="wrap section" id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">What I work with</h2>
+      <dl class="tools">
+        <div>
+          <dt>Languages</dt>
+          <dd>Python, Go, Rust, C/C++, Java, TypeScript, SQL</dd>
+        </div>
+        <div>
+          <dt>Infrastructure</dt>
+          <dd>NGINX, Ansible, Terraform, Docker, Kubernetes, AWS, GCP, Azure</dd>
+        </div>
+        <div>
+          <dt>Machine learning</dt>
+          <dd>PyTorch, Hugging Face Transformers</dd>
+        </div>
+        <div>
+          <dt>Observability</dt>
+          <dd>Splunk, Grafana, JMeter and BlazeMeter</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Say hi</h2>
+        <p>Email is the best way to reach me.</p>
+        <ul class="contact__links">
+          <li><a href="mailto:brandonpenilla26@gmail.com">brandonpenilla26@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/brandonpenilla/">Message me on LinkedIn</a></li>
+          <li><a href="https://github.com/I-am-brandon">See my GitHub</a></li>
+          <li><a href="https://www.instagram.com/brandon.penilla/">Follow me on Instagram</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>&copy; 2026 Brandon Penilla</p>
+  </footer>
+</body>
+
+</html>
