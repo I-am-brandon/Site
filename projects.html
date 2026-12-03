@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects | Brandon Penilla</title>
+  <meta name="description" content="Projects Brandon Penilla has built at Mastercard, Sourcegraph, Recidiviz and UC Berkeley." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2d5bd2" />
+  <meta property="og:title" content="Projects | Brandon Penilla" />
+  <meta property="og:description" content="Projects Brandon Penilla has built at Mastercard, Sourcegraph, Recidiviz and UC Berkeley." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://i-am-brandon.github.io/Site/images/brandon-1000.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/bitter.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero hero--page">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="nav__home" href="./">Brandon Penilla</a>
+        <ul class="nav__links">
+          <li><a href="work.html">Work</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="page-head">
+        <h1>Projects</h1>
+        <p>Things I've built at work and at Berkeley. Open any project to see what I did and what came of it.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap section" aria-label="Project list">
+      <div class="filters" role="group" aria-label="Show projects by type">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="infra" aria-pressed="false">Infrastructure</button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI and tooling</button>
+        <button type="button" data-filter="fullstack" aria-pressed="false">Full stack</button>
+        <button type="button" data-filter="school" aria-pressed="false">Berkeley</button>
+      </div>
+      <div class="list-bar">
+        <p class="list-bar__count" aria-live="polite">13 projects</p>
+        <button class="text-button" type="button" data-toggle-all data-state="closed">Open all</button>
+      </div>
+
+      <h2 class="group-label" data-group="work">At work</h2>
+      <ul class="project-list" data-group="work">
+        <li class="project" id="gateway-migration" data-tags="infra">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="gateway-migration-panel">
+              <span class="project__title">Gateway migration to Ansible</span>
+              <span class="project__meta">Mastercard, 2024 to now</span>
+              <span class="project__summary">Moved 51 NGINX gateway nodes across regions from Chef Habitat to node-by-node Ansible deployments.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="gateway-migration-panel" role="region" aria-label="Gateway migration to Ansible details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Co-designed the migration and carried it out across regions, one node at a time.</li>
+              <li>Built reusable Ansible validation playbooks for each node type.</li>
+              <li>Gated every rollout on BlazeMeter synthetic traffic, health checks, mTLS verification and detection of error spikes after cutover.</li>
+                  </ul>
+                </div>
+            <div>
+              <h4>Result</h4>
+              <p>Each node can now be rolled out and rolled back on its own, which shrinks the blast radius when something goes wrong.</p>
+            </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>Ansible</li><li>NGINX</li><li>Chef Habitat</li><li>BlazeMeter</li><li>mTLS</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="tenant-self-service" data-tags="ai">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="tenant-self-service-panel">
+              <span class="project__title">Tenant API self-service</span>
+              <span class="project__meta">Mastercard, 2024 to now</span>
+              <span class="project__summary">Python MCP tools that help tenants set up their own APIs on the gateway.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="tenant-self-service-panel" role="region" aria-label="Tenant API self-service details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Built Python MCP infrastructure that gives tenants more than 2,000 active configurations as reference context.</li>
+              <li>Added schema and domain validation, certificate provisioning and automated Splunk deployment checks.</li>
+                  </ul>
+                </div>
+            <div>
+              <h4>Result</h4>
+              <p>Tenant deployment issues fell 60% while deployment volume grew 25%.</p>
+            </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>Python</li><li>MCP</li><li>Splunk</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="support-diagnosis" data-tags="ai">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="support-diagnosis-panel">
+              <span class="project__title">Support diagnosis assistant</span>
+              <span class="project__meta">Mastercard, 2024 to now</span>
+              <span class="project__summary">An MCP-based framework that diagnoses gateway support issues and points people to the right fix.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="support-diagnosis-panel" role="region" aria-label="Support diagnosis assistant details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Combined automated Splunk queries with more than 2,500 past support Q&amp;As and curated mappings from errors to fixes.</li>
+              <li>Covers configuration exceptions, mTLS failures and failed PR checks, and guides escalation across teams.</li>
+                  </ul>
+                </div>
+            <div>
+              <h4>Result</h4>
+              <p>Monthly support questions dropped 45%, and median resolution time dropped 70%.</p>
+            </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>Python</li><li>MCP</li><li>Splunk</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="security-testing" data-tags="infra">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="security-testing-panel">
+              <span class="project__title">Security testing and remediation</span>
+              <span class="project__meta">Mastercard, 2024 to now</span>
+              <span class="project__summary">Load tests for OAuth2 and FAPI2 authentication, and automated fixes for vulnerability findings.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="security-testing-panel" role="region" aria-label="Security testing and remediation details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Load-tested OAuth2 and FAPI2 authentication flows in JMeter and BlazeMeter at up to 800 concurrent users, measuring throughput and P95/P99 latency.</li>
+              <li>Found and fixed token-flow defects before release.</li>
+              <li>Connected SonarQube, Black Duck and Checkmarx to Ansible so findings open cleanup pull requests and remove stale artifacts, with safeguards for anything still in use and checks after removal.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>JMeter</li><li>BlazeMeter</li><li>OAuth2</li><li>FAPI2</li><li>SonarQube</li><li>Black Duck</li><li>Checkmarx</li><li>Ansible</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="search-ranking" data-tags="ai">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="search-ranking-panel">
+              <span class="project__title">Search ranking for Cody</span>
+              <span class="project__meta">Sourcegraph, 2024</span>
+              <span class="project__summary">A RoBERTa-based model that ranks retrieved context for Sourcegraph's AI code assistant.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="search-ranking-panel" role="region" aria-label="Search ranking for Cody details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Led a team of six building the relevance-ranking model in PyTorch and Hugging Face Transformers, scoring retrieved context against each user query.</li>
+              <li>Built a Scrapy and Beautiful Soup pipeline that compiled a training corpus of more than 10,000 documents from open-source docs and issue threads.</li>
+              <li>Added 4 documentation and issue-tracker sources to Cody's retrieval pipeline, combining two relevance models with code context using reciprocal rank fusion.</li>
+                  </ul>
+                </div>
+            <div>
+              <h4>Result</h4>
+              <p>Ranking quality (NDCG@10) improved 40% on a 250-query benchmark, and the model shipped to production search serving more than 800,000 developers.</p>
+            </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>PyTorch</li><li>Hugging Face Transformers</li><li>RoBERTa</li><li>Scrapy</li><li>Beautiful Soup</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="gateway-performance" data-tags="infra">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="gateway-performance-panel">
+              <span class="project__title">Gateway throughput and memory tuning</span>
+              <span class="project__meta">Mastercard internship, 2023</span>
+              <span class="project__summary">Raised API gateway throughput 25% and cut peak NGINX memory 25%.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="gateway-performance-panel" role="region" aria-label="Gateway throughput and memory tuning details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Replaced loopback TCP with Unix domain sockets for local traffic between processes.</li>
+              <li>Tuned NGINX upstream response buffering and checked the memory and latency tradeoffs with load tests and Grafana.</li>
+                  </ul>
+                </div>
+            <div>
+              <h4>Result</h4>
+              <p>Sustained throughput rose from 4K to 5K requests per second and CPU time per request fell 20%, with P99 latency and error rates flat. Peak worker memory fell from 512 to 384 MiB at the same concurrency.</p>
+            </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>NGINX</li><li>Unix domain sockets</li><li>Grafana</li><li>Load testing</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="sentencing-tool" data-tags="fullstack">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="sentencing-tool-panel">
+              <span class="project__title">Missouri sentencing tool</span>
+              <span class="project__meta">Recidiviz, 2023</span>
+              <span class="project__summary">A rules engine and interactive timelines that show prosecutors and judges sentence ranges.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="sentencing-tool-panel" role="region" aria-label="Missouri sentencing tool details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Turned policy-validated spreadsheet models into a deterministic TypeScript rules engine covering 733 Missouri offense codes, including parole minimums, conditional release, statutory overrides and jail-time credit.</li>
+              <li>Built interactive React timelines of jail, prison and supervision that update time-served ranges as inputs change.</li>
+              <li>Added event telemetry that snapshots the inputs on every change, for 7- and 28-day engagement analysis and replaying decision paths.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>TypeScript</li><li>React</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="patron-data" data-tags="fullstack">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="patron-data-panel">
+              <span class="project__title">Patron and donor data platform</span>
+              <span class="project__meta">San Francisco Conservatory of Music, 2022 to 2023</span>
+              <span class="project__summary">A data pipeline and dashboards for patron, donor and event records.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="patron-data-panel" role="region" aria-label="Patron and donor data platform details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Built an Express.js and PostgreSQL pipeline that ingests patron, donor and event records from a third-party REST API, across more than 500 events a year.</li>
+              <li>Wrote time-series SQL aggregations behind SAML-secured React dashboards used by 20+ analysts and staff.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>Express.js</li><li>PostgreSQL</li><li>SQL</li><li>React</li><li>SAML</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h2 class="group-label" data-group="school">At Berkeley</h2>
+      <ul class="project-list" data-group="school">
+        <li class="project" id="gitlet" data-tags="school">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="gitlet-panel">
+              <span class="project__title">Gitlet</span>
+              <span class="project__meta">UC Berkeley, Java</span>
+              <span class="project__summary">A small version-control system modeled on Git.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="gitlet-panel" role="region" aria-label="Gitlet details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Commits file changes, restores earlier versions and creates branches.</li>
+              <li>Uses SHA-1 hashing and serialization to keep state between runs.</li>
+              <li>Built on breadth-first search, sets, maps and deques.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>Java</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="mininumpy" data-tags="school">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="mininumpy-panel">
+              <span class="project__title">MiniNumpy</span>
+              <span class="project__meta">UC Berkeley, C</span>
+              <span class="project__summary">A C library for fast matrix and array math.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="mininumpy-panel" role="region" aria-label="MiniNumpy details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Performs mathematical operations on matrices and arrays.</li>
+              <li>Tuned for speed with SIMD instructions, OpenMP parallelism and careful memory allocation.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>C</li><li>SIMD</li><li>OpenMP</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="jump-game" data-tags="school">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="jump-game-panel">
+              <span class="project__title">Jump game with an AI opponent</span>
+              <span class="project__meta">UC Berkeley, Java</span>
+              <span class="project__summary">The classic jump game, for human players or against the computer.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="jump-game-panel" role="region" aria-label="Jump game with an AI opponent details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>The computer picks its moves with minimax and alpha-beta pruning, at an adjustable difficulty.</li>
+              <li>Built with stacks, 2D arrays and ArrayDeques.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>Java</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="enigma" data-tags="school">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="enigma-panel">
+              <span class="project__title">Enigma machine</span>
+              <span class="project__meta">UC Berkeley, Java</span>
+              <span class="project__summary">A software version of the WWII Enigma cipher machine.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="enigma-panel" role="region" aria-label="Enigma machine details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Encrypts input the same way the original machine did.</li>
+              <li>Built with scanners, hash maps, regular expressions and ArrayLists.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>Java</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="project" id="pollutant-heat-map" data-tags="school">
+          <h3 class="project__heading">
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="pollutant-heat-map-panel">
+              <span class="project__title">Pollutant heat map</span>
+              <span class="project__meta">UC Berkeley, data analysis</span>
+              <span class="project__summary">An analysis of toxic particles along San Francisco's Tenderloin and Market Street.</span>
+              <span class="project__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project__panel" id="pollutant-heat-map-panel" role="region" aria-label="Pollutant heat map details">
+            <div class="project__panel-inner">
+              <div class="project__body">
+                <div>
+                  <h4>What I did</h4>
+                  <ul class="points">
+              <li>Looks at the distributions and combinations of toxic particles affecting neighborhoods with large populations of people of color.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Built with</h4>
+                  <ul class="tags"><li>Data analysis</li></ul>
+                </div>
+            <p><a href="https://github.com/I-am-brandon/PBLPollutantHeatMap">See the repository on GitHub</a></p>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <h2>Say hi</h2>
+      <p>Email is the best way to reach me.</p>
+      <ul class="contact__links">
+        <li><a href="mailto:brandonpenilla26@gmail.com">brandonpenilla26@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/brandonpenilla/">LinkedIn</a></li>
+        <li><a href="https://github.com/I-am-brandon">GitHub</a></li>
+        <li><a href="https://www.instagram.com/brandon.penilla/">Instagram</a></li>
+      </ul>
+      <p class="copyright">&copy; 2026 Brandon Penilla</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
