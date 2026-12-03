@@ -432,8 +432,9 @@ button {
 }
 
 @media (min-width: 56rem) {
+  /* Line up with the hero text column: 17rem photo column + 3rem gap. */
   .about p {
-    max-width: calc(100% - 29rem);
+    max-width: calc(100% - 20rem);
   }
 }
 
