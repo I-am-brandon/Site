@@ -23,6 +23,7 @@
   --navy: #15213f;
   --slate: #404b66;
   --muted: #646d88;
+  --muted-on-sky: #5a6380; /* --muted is 4.4:1 on --sky; this keeps 5:1 */
   --sky: #eaeef7;
   --line: #d4dbea;
   --link: #2452c7;
@@ -45,6 +46,7 @@
     --navy: #f1f4fb;
     --slate: #cbd3e6;
     --muted: #97a1bb;
+    --muted-on-sky: #97a1bb;
     --sky: #111a33;
     --line: #243157;
     --link: #a9bfff;
@@ -80,12 +82,21 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--paper);
   color: var(--slate);
   font-family: var(--sans);
   font-size: 1.125rem;
   line-height: 1.6;
+}
+
+/* Short pages (like the 404) still end with the footer at the bottom of the screen. */
+main {
+  flex: 1 0 auto;
 }
 
 h1,
@@ -971,7 +982,7 @@ button {
 
 .footer__note {
   margin-top: 0.25rem;
-  color: var(--muted);
+  color: var(--muted-on-sky);
   font-size: 1rem;
 }
 
@@ -1035,7 +1046,7 @@ button {
   gap: 0.25rem 1.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--muted-on-sky);
   font-size: 0.9375rem;
 }
 
@@ -1104,8 +1115,14 @@ button {
     --navy: #000000;
     --slate: #222222;
     --muted: #444444;
+    --muted-on-sky: #444444;
     --sky: #ffffff;
     --link: #000000;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
   }
 
   .nav,
