@@ -17,16 +17,16 @@
 }
 
 :root {
-  --chambray: #2d5bd2;
-  --on-chambray: #ffffff;
+  --blue: #1a3a8f;
+  --on-blue: #ffffff;
   --paper: #ffffff;
   --navy: #15213f;
   --slate: #404b66;
   --muted: #646d88;
-  --sky: #e9effc;
-  --line: #d5ddf0;
-  --link: #2449b8;
-  --accent: #2d5bd2;
+  --sky: #e7edf9;
+  --line: #d3dbee;
+  --link: #1f4fbf;
+  --accent: #2a56c6;
 
   --serif: "Bitter", Georgia, serif;
   --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -38,15 +38,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --chambray: #2049b5;
-    --paper: #0f1830;
+    --paper: #0b1226;
     --navy: #f1f4fb;
     --slate: #cbd3e6;
     --muted: #97a1bb;
-    --sky: #17234a;
-    --line: #2a3866;
-    --link: #a3baff;
-    --accent: #6f8ff0;
+    --sky: #121c3d;
+    --line: #26335e;
+    --link: #a9bfff;
+    --accent: #7b9bf2;
   }
 }
 
@@ -154,12 +153,12 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Header (chambray field) — shared by every page
+   Header (blue field) — shared by every page
    -------------------------------------------------------------------------- */
 
 .hero {
-  background: var(--chambray);
-  color: var(--on-chambray);
+  background: var(--blue);
+  color: var(--on-blue);
 }
 
 .hero a {
@@ -167,7 +166,7 @@ button {
 }
 
 .hero :focus-visible {
-  outline-color: var(--on-chambray);
+  outline-color: var(--on-blue);
 }
 
 .nav {
@@ -219,7 +218,7 @@ button {
 
 .hero__body {
   display: grid;
-  gap: 2rem;
+  gap: 2.5rem;
   padding-top: clamp(1.5rem, 5vw, 3rem);
 }
 
@@ -248,7 +247,8 @@ button {
 .hero__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
   margin-top: 0.5rem;
   font-weight: 600;
 }
@@ -256,6 +256,23 @@ button {
 .hero__links a {
   display: inline-block;
   padding-block: 0.25rem;
+}
+
+.hero .btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: var(--on-blue);
+  color: var(--blue);
+  text-decoration: none;
+  transition: transform 0.15s var(--ease);
+}
+
+.hero .btn:hover {
+  text-decoration: underline;
+}
+
+.hero .btn:active {
+  transform: scale(0.97);
 }
 
 .hero__photo {
@@ -283,7 +300,7 @@ button {
   }
 
   .hero__text {
-    padding-top: 2rem;
+    padding-block: 1rem 2.5rem;
   }
 
   .hero__photo {
@@ -314,6 +331,13 @@ button {
   .hero__photo {
     animation: settle 0.9s var(--ease) 0.1s both;
   }
+}
+
+.intro-seen .hero__hello,
+.intro-seen .hero__lede,
+.intro-seen .hero__links,
+.intro-seen .hero__photo {
+  animation: none;
 }
 
 @keyframes rise {
@@ -449,6 +473,12 @@ button {
   font-size: 1rem;
 }
 
+.featured__result {
+  margin-top: 0.25rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+
 /* Home: experience at a glance */
 .glance {
   display: grid;
@@ -469,14 +499,24 @@ button {
   border-top: 1px solid var(--line);
 }
 
+.glance li > span:first-child {
+  display: grid;
+}
+
 .glance strong {
   color: var(--navy);
   font-weight: 600;
 }
 
-.glance span {
+.glance__role {
+  color: var(--slate);
+  font-size: 1rem;
+}
+
+.glance__years {
   color: var(--muted);
   font-size: 1rem;
+  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------
@@ -648,13 +688,13 @@ button {
 }
 
 .filters button:hover {
-  border-color: var(--chambray);
+  border-color: var(--blue);
 }
 
 .filters button[aria-pressed="true"] {
-  background: var(--chambray);
-  border-color: var(--chambray);
-  color: var(--on-chambray);
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
 }
 
 .list-bar {
@@ -749,7 +789,7 @@ button {
   }
 
   .project__toggle:hover .project__icon {
-    border-color: var(--chambray);
+    border-color: var(--blue);
   }
 }
 
@@ -807,13 +847,13 @@ button {
 }
 
 .project.is-open .project__icon {
-  background: var(--chambray);
-  border-color: var(--chambray);
+  background: var(--blue);
+  border-color: var(--blue);
 }
 
 .project.is-open .project__icon::before,
 .project.is-open .project__icon::after {
-  background: var(--on-chambray);
+  background: var(--on-blue);
 }
 
 .project.is-open .project__icon::after {
