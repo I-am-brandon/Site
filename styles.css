@@ -17,16 +17,18 @@
 }
 
 :root {
-  --blue: #1a3a8f;
+  --blue: #15254f;
   --on-blue: #ffffff;
   --paper: #ffffff;
   --navy: #15213f;
   --slate: #404b66;
   --muted: #646d88;
-  --sky: #e7edf9;
-  --line: #d3dbee;
-  --link: #1f4fbf;
-  --accent: #2a56c6;
+  --sky: #eaeef7;
+  --line: #d4dbea;
+  --link: #2452c7;
+  --accent: #2f5bd0;
+  --pill: #15254f;
+  --on-pill: #ffffff;
 
   --serif: "Bitter", Georgia, serif;
   --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -38,14 +40,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0b1226;
+    --blue: #1b2f61;
+    --paper: #080d1a;
     --navy: #f1f4fb;
     --slate: #cbd3e6;
     --muted: #97a1bb;
-    --sky: #121c3d;
-    --line: #26335e;
+    --sky: #111a33;
+    --line: #243157;
     --link: #a9bfff;
     --accent: #7b9bf2;
+    --pill: #a9bfff;
+    --on-pill: #080d1a;
   }
 }
 
@@ -692,9 +697,9 @@ button {
 }
 
 .filters button[aria-pressed="true"] {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: var(--on-blue);
+  background: var(--pill);
+  border-color: var(--pill);
+  color: var(--on-pill);
 }
 
 .list-bar {
@@ -847,13 +852,13 @@ button {
 }
 
 .project.is-open .project__icon {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--pill);
+  border-color: var(--pill);
 }
 
 .project.is-open .project__icon::before,
 .project.is-open .project__icon::after {
-  background: var(--on-blue);
+  background: var(--on-pill);
 }
 
 .project.is-open .project__icon::after {
@@ -975,6 +980,98 @@ button {
   margin-top: 2.5rem;
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+/* Home: under construction. Dashed edges mark work that isn't finished. */
+.building {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 46rem) {
+  .building {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.building li {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1.1rem 1.25rem;
+  border: 2px dashed var(--line);
+  border-radius: 0.5rem;
+}
+
+.building h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.building p {
+  font-size: 1rem;
+}
+
+.site-footer .updated {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.site-footer .copyright + .updated {
+  margin-top: 0.25rem;
+}
+
+/* Print: plain black on white, no backgrounds or navigation. */
+@media print {
+  :root {
+    --blue: #ffffff;
+    --on-blue: #000000;
+    --paper: #ffffff;
+    --navy: #000000;
+    --slate: #222222;
+    --muted: #444444;
+    --sky: #ffffff;
+    --link: #000000;
+  }
+
+  .nav,
+  .skip,
+  .filters,
+  .list-bar,
+  .hero__photo,
+  .building-section,
+  .project__icon {
+    display: none !important;
+  }
+
+  .hero,
+  .hero--home,
+  .hero--page {
+    margin: 0;
+  }
+
+  .page-head {
+    padding-block: 0 1rem;
+  }
+
+  .project__panel {
+    grid-template-rows: 1fr !important;
+    visibility: visible !important;
+  }
+
+  .section {
+    padding-block: 1rem;
+  }
+
+  .site-footer {
+    margin-top: 1rem;
+    padding-block: 1rem 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
 }
 
 /* 404 */
