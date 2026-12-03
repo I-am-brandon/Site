@@ -305,8 +305,57 @@ a:hover {
   font-size: 1rem;
 }
 
+.role__title {
+  color: var(--navy);
+  font-weight: 600;
+}
+
 .role__meta {
   margin-bottom: 0.5rem;
+}
+
+.roles {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.role__points {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.role__points li::marker {
+  color: var(--chambray);
+}
+
+.tools {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.tools div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+@media (min-width: 36rem) {
+  .tools div {
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem;
+  }
+}
+
+.tools dt {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.tools dd {
+  margin: 0;
 }
 
 .projects {
